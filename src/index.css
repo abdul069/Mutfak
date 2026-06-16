@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-espresso-900 text-sand-50 font-body antialiased;
+    background-image: theme('backgroundImage.espresso-grain');
+    background-attachment: fixed;
+    /* Voorkom tekstselectie/zoom-gedoe op kiosk-touch */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Kiosk: verberg scrollbars subtiel, maar hou scrollen mogelijk */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-espresso-600 rounded-full;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  /* Focus zichtbaar maar warm */
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-400/70 ring-offset-2 ring-offset-espresso-900;
+  }
+}
+
+@layer components {
+  /* Herbruikbaar "paneel"-oppervlak met diepte */
+  .surface {
+    @apply bg-espresso-800/80 border border-espresso-600/60 shadow-card backdrop-blur-sm;
+  }
+  .surface-raised {
+    @apply bg-espresso-800 border border-espresso-600/70 shadow-raised;
+  }
+}
+
+@layer utilities {
+  /* Respecteer prefers-reduced-motion globaal */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .touch-target {
+    @apply min-h-[3rem] min-w-[3rem];
+  }
+}

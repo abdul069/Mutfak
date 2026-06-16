@@ -1,0 +1,20 @@
+# MUTFAK kiosk — systemd user service
+# Installeer:
+#   cp scripts/mutfak-kiosk.service ~/.config/systemd/user/
+#   systemctl --user enable --now mutfak-kiosk.service
+#   sudo loginctl enable-linger $USER
+[Unit]
+Description=MUTFAK keuken-kioskscherm (Chromium fullscreen)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+# Pas zo nodig MUTFAK_URL aan naar je gehoste app.
+Environment=MUTFAK_URL=http://localhost:4173
+ExecStart=%h/kiosk.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
